@@ -1,0 +1,277 @@
+{
+  "dataset_name": "Covid Epidemic Dataset",
+  "description": "Synthetic COVID-19 epidemic dataset covering 150 countries over 1400 days with 4 variant waves, vaccination rollout, policy indices, and mobility data.",
+  "version": "1.0.0",
+  "created_at": "2026-05-14T21:51:15.635226+00:00Z",
+  "row_count": 210000,
+  "column_count": 79,
+  "columns": [
+    "country",
+    "continent",
+    "income_group",
+    "population",
+    "density_category",
+    "date",
+    "year",
+    "month",
+    "day",
+    "dayofweek",
+    "days_since_start",
+    "wave_name",
+    "new_cases",
+    "cumulative_cases",
+    "cases_per_million",
+    "new_deaths",
+    "cumulative_deaths",
+    "deaths_per_million",
+    "case_fatality_rate_pct",
+    "new_recoveries",
+    "cumulative_recoveries",
+    "daily_tests",
+    "cumulative_tests",
+    "positivity_rate_pct",
+    "hospitalizations",
+    "icu_admissions",
+    "daily_vaccinations",
+    "daily_boosters",
+    "cumulative_vaccinations",
+    "cumulative_boosters",
+    "vaccination_rate_pct",
+    "booster_rate_pct",
+    "policy_index",
+    "mobility_index",
+    "new_cases_ma7d",
+    "new_cases_ma14d",
+    "new_cases_ma30d",
+    "new_deaths_ma7d",
+    "new_deaths_ma14d",
+    "new_deaths_ma30d",
+    "daily_vaccinations_ma7d",
+    "daily_vaccinations_ma14d",
+    "daily_vaccinations_ma30d",
+    "positivity_rate_pct_ma7d",
+    "positivity_rate_pct_ma14d",
+    "positivity_rate_pct_ma30d",
+    "hospitalizations_ma7d",
+    "hospitalizations_ma14d",
+    "hospitalizations_ma30d",
+    "cases_growth_rate_7d",
+    "deaths_growth_rate_7d",
+    "vax_growth_rate_7d",
+    "new_cases_lag7d",
+    "new_cases_lag14d",
+    "new_cases_lag21d",
+    "new_cases_lag28d",
+    "new_deaths_lag7d",
+    "new_deaths_lag14d",
+    "new_deaths_lag21d",
+    "new_deaths_lag28d",
+    "positivity_rate_pct_lag7d",
+    "positivity_rate_pct_lag14d",
+    "positivity_rate_pct_lag21d",
+    "positivity_rate_pct_lag28d",
+    "rt_approx",
+    "cases_acceleration_7d",
+    "deaths_acceleration_7d",
+    "wave_phase",
+    "severity_index",
+    "reporting_quality",
+    "cum_cases_pct_pop",
+    "cum_deaths_pct_pop",
+    "policy_effectiveness",
+    "target_new_cases_7d",
+    "target_new_cases_14d",
+    "target_new_deaths_14d",
+    "target_rt_7d",
+    "target_trend_7d",
+    "target_in_wave"
+  ],
+  "schema": [
+    {
+      "name": "country",
+      "type": "string"
+    },
+    {
+      "name": "date",
+      "type": "date"
+    },
+    {
+      "name": "new_cases",
+      "type": "int",
+      "min": 0
+    },
+    {
+      "name": "cumulative_cases",
+      "type": "int",
+      "min": 0
+    },
+    {
+      "name": "new_deaths",
+      "type": "int",
+      "min": 0
+    },
+    {
+      "name": "positivity_rate_pct",
+      "type": "float",
+      "range": [
+        0,
+        100
+      ]
+    },
+    {
+      "name": "vaccination_rate_pct",
+      "type": "float",
+      "range": [
+        0,
+        100
+      ]
+    },
+    {
+      "name": "policy_index",
+      "type": "int",
+      "range": [
+        0,
+        100
+      ]
+    },
+    {
+      "name": "mobility_index",
+      "type": "float",
+      "range": [
+        0,
+        130
+      ]
+    },
+    {
+      "name": "rt_approx",
+      "type": "float",
+      "description": "Approx. effective reproduction number"
+    },
+    {
+      "name": "target_new_cases_7d",
+      "type": "float",
+      "description": "Regression target"
+    },
+    {
+      "name": "target_trend_7d",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "feature_groups": {
+    "identity": [
+      "country",
+      "continent",
+      "income_group",
+      "population"
+    ],
+    "temporal": [
+      "date",
+      "year",
+      "month",
+      "dayofweek",
+      "days_since_start",
+      "wave_name"
+    ],
+    "cases": [
+      "new_cases",
+      "cumulative_cases",
+      "cases_per_million"
+    ],
+    "deaths": [
+      "new_deaths",
+      "cumulative_deaths",
+      "case_fatality_rate_pct"
+    ],
+    "testing": [
+      "daily_tests",
+      "positivity_rate_pct"
+    ],
+    "hospital": [
+      "hospitalizations",
+      "icu_admissions"
+    ],
+    "vaccination": [
+      "daily_vaccinations",
+      "vaccination_rate_pct",
+      "booster_rate_pct"
+    ],
+    "policy": [
+      "policy_index",
+      "mobility_index"
+    ],
+    "rolling": [
+      "new_cases_ma7d",
+      "new_cases_ma14d",
+      "new_cases_ma30d",
+      "new_deaths_ma7d",
+      "new_deaths_ma14d",
+      "new_deaths_ma30d",
+      "daily_vaccinations_ma7d",
+      "daily_vaccinations_ma14d",
+      "daily_vaccinations_ma30d",
+      "positivity_rate_pct_ma7d",
+      "positivity_rate_pct_ma14d",
+      "positivity_rate_pct_ma30d",
+      "hospitalizations_ma7d",
+      "hospitalizations_ma14d",
+      "hospitalizations_ma30d"
+    ],
+    "lag": [
+      "new_cases_lag7d",
+      "new_cases_lag14d",
+      "new_cases_lag21d",
+      "new_cases_lag28d",
+      "new_deaths_lag7d",
+      "new_deaths_lag14d",
+      "new_deaths_lag21d",
+      "new_deaths_lag28d",
+      "positivity_rate_pct_lag7d",
+      "positivity_rate_pct_lag14d",
+      "positivity_rate_pct_lag21d",
+      "positivity_rate_pct_lag28d"
+    ],
+    "derived": [
+      "rt_approx",
+      "severity_index",
+      "wave_phase",
+      "reporting_quality",
+      "cum_cases_pct_pop"
+    ],
+    "targets": [
+      "target_new_cases_7d",
+      "target_new_cases_14d",
+      "target_new_deaths_14d",
+      "target_trend_7d",
+      "target_in_wave",
+      "target_rt_7d"
+    ]
+  },
+  "output_files": [
+    "data/full/covid_full.csv.gz",
+    "data/subsets/covid_forecast.csv.gz",
+    "data/subsets/covid_policy_analysis.csv.gz",
+    "data/subsets/covid_classification.csv.gz",
+    "data/subsets/covid_regression.csv.gz"
+  ],
+  "platform": "ML Data Platform v1.0.0",
+  "n_countries": 150,
+  "n_days": 1400,
+  "waves": [
+    "wave1_original",
+    "wave2_alpha",
+    "wave3_delta",
+    "wave4_omicron"
+  ],
+  "start_date": "2020-01-22T00:00:00",
+  "income_groups": [
+    "high",
+    "upper_middle",
+    "lower_middle",
+    "low"
+  ]
+}
